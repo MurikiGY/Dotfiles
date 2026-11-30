@@ -43,10 +43,21 @@ git clone https://github.com/alacritty/alacritty-theme ~/.config/alacritty/theme
 cp ./config/alacritty/alacritty.toml ~/.config/alacritty/
 ```
 
+# SSH Agent
+```bash
+# Check for ssh-agent service
+systemctl --user cat ssh-agent.service
+
+# Enable it
+systemctl --user enable --now ssh-agent.service
+```
+
+
 ### Bash Profile
 ```shell
-# SSH
-eval "$(ssh-agent -s)" > /dev/null
+# SSH (Just use the agent)
+#eval "$(ssh-agent -s)" > /dev/null
+#export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
 export SWAYSOCK=/run/user/$(id -u)/sway-ipc.$(id -u).sock
 ```
